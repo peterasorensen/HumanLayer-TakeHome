@@ -104,7 +104,7 @@ ANTHROPIC_API_KEY=your-key-here
 **Default models by provider:**
 | Provider | Orchestrator | Subagent | Context Reducer |
 |----------|--------------|----------|-----------------|
-| OpenAI | gpt-4o | gpt-4o-mini | gpt-4o-mini |
+| OpenAI | gpt-5 | gpt-5 | gpt-5 |
 | Anthropic | claude-opus-4-5 | claude-sonnet-4-5 | claude-3-5-haiku |
 
 ### Running the Application

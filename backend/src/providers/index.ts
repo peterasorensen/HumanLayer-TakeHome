@@ -10,9 +10,9 @@ export const DEFAULT_PROVIDER: Provider = (process.env.LLM_PROVIDER as Provider)
 // Model configurations per provider
 const MODEL_CONFIG = {
   openai: {
-    orchestrator: process.env.ORCHESTRATOR_MODEL || 'gpt-4o',
-    subagent: process.env.SUBAGENT_MODEL || 'gpt-4o-mini',
-    contextReducer: process.env.CONTEXT_REDUCER_MODEL || 'gpt-4o-mini',
+    orchestrator: process.env.ORCHESTRATOR_MODEL || 'gpt-5',
+    subagent: process.env.SUBAGENT_MODEL || 'gpt-5',
+    contextReducer: process.env.CONTEXT_REDUCER_MODEL || 'gpt-5',
   },
   anthropic: {
     orchestrator: process.env.ORCHESTRATOR_MODEL || 'claude-opus-4-5-20251101',
