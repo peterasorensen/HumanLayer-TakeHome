@@ -1,4 +1,3 @@
-import { anthropic } from '@ai-sdk/anthropic';
 import { generateText, CoreMessage, tool } from 'ai';
 import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
@@ -6,8 +5,8 @@ import { SubagentManager } from './subagent.js';
 import { SubagentType, ReducedContext } from './types.js';
 import { streamingManager } from '../streaming/manager.js';
 import { subagentDescriptions } from '../tools/index.js';
+import { getOrchestratorModel } from '../providers/index.js';
 
-const ORCHESTRATOR_MODEL = process.env.ORCHESTRATOR_MODEL || 'claude-opus-4-5-20251101';
 const MAX_ORCHESTRATOR_STEPS = 20;
 
 interface OrchestratorConfig {
@@ -177,7 +176,7 @@ Remember: You are the coordinator, not the executor. Delegate to subagents for a
 
         // Generate response with spawn_subagent tool
         const response = await generateText({
-          model: anthropic(ORCHESTRATOR_MODEL),
+          model: getOrchestratorModel(),
           system: systemPrompt,
           messages: this.messages,
           tools: {

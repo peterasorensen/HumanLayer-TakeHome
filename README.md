@@ -56,7 +56,7 @@ Traditional coding agents suffer from context bloat - as conversations grow, rel
 | Backend Runtime | Node.js + TypeScript |
 | API Framework | Express |
 | Real-time | WebSocket (ws) |
-| LLM Integration | Vercel AI SDK (@ai-sdk/anthropic) |
+| LLM Integration | Vercel AI SDK (OpenAI default, Anthropic supported) |
 | Frontend | React + TypeScript |
 | Build Tool | Vite |
 | Styling | TailwindCSS |
@@ -68,7 +68,7 @@ Traditional coding agents suffer from context bloat - as conversations grow, rel
 
 - Node.js 18+
 - npm or yarn
-- Anthropic API key
+- OpenAI API key (default) or Anthropic API key
 
 ### Installation
 
@@ -82,8 +82,30 @@ npm install
 
 # Configure environment
 cp backend/.env.example backend/.env
-# Edit backend/.env and add your ANTHROPIC_API_KEY
+# Edit backend/.env and add your OPENAI_API_KEY (or ANTHROPIC_API_KEY)
 ```
+
+### Provider Configuration
+
+The system defaults to OpenAI but supports switching providers:
+
+```bash
+# In backend/.env
+
+# Use OpenAI (default)
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your-key-here
+
+# Or use Anthropic
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-key-here
+```
+
+**Default models by provider:**
+| Provider | Orchestrator | Subagent | Context Reducer |
+|----------|--------------|----------|-----------------|
+| OpenAI | gpt-4o | gpt-4o-mini | gpt-4o-mini |
+| Anthropic | claude-opus-4-5 | claude-sonnet-4-5 | claude-3-5-haiku |
 
 ### Running the Application
 

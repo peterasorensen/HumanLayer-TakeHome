@@ -6,13 +6,20 @@ import dotenv from 'dotenv';
 import { v4 as uuidv4 } from 'uuid';
 import { createOrchestrator, Orchestrator } from './agents/orchestrator.js';
 import { streamingManager } from './streaming/manager.js';
+import { getProvider, getModelNames } from './providers/index.js';
 
 // Load environment variables
 dotenv.config();
 
-// Validate required environment variables
-if (!process.env.ANTHROPIC_API_KEY) {
-  console.error('ERROR: ANTHROPIC_API_KEY environment variable is required');
+// Validate required environment variables based on provider
+const provider = getProvider();
+if (provider === 'openai' && !process.env.OPENAI_API_KEY) {
+  console.error('ERROR: OPENAI_API_KEY environment variable is required for OpenAI provider');
+  console.error('Please set it in your .env file or environment');
+  process.exit(1);
+}
+if (provider === 'anthropic' && !process.env.ANTHROPIC_API_KEY) {
+  console.error('ERROR: ANTHROPIC_API_KEY environment variable is required for Anthropic provider');
   console.error('Please set it in your .env file or environment');
   process.exit(1);
 }
@@ -251,15 +258,17 @@ app.use((err: Error, _req: Request, res: Response, _next: unknown) => {
 
 // Start the server
 server.listen(PORT, () => {
+  const models = getModelNames();
   console.log('='.repeat(60));
   console.log('Agentic Codex Backend Server');
   console.log('='.repeat(60));
   console.log(`HTTP Server: http://localhost:${PORT}`);
   console.log(`WebSocket Server: ws://localhost:${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`Orchestrator Model: ${process.env.ORCHESTRATOR_MODEL || 'claude-opus-4-5-20251101'}`);
-  console.log(`Subagent Model: ${process.env.SUBAGENT_MODEL || 'claude-sonnet-4-5-20250929'}`);
-  console.log(`Context Reducer Model: ${process.env.CONTEXT_REDUCER_MODEL || 'claude-3-5-haiku-20241022'}`);
+  console.log(`LLM Provider: ${getProvider().toUpperCase()}`);
+  console.log(`Orchestrator Model: ${models.orchestrator}`);
+  console.log(`Subagent Model: ${models.subagent}`);
+  console.log(`Context Reducer Model: ${models.contextReducer}`);
   console.log('='.repeat(60));
   console.log('Available endpoints:');
   console.log('  GET    /health');

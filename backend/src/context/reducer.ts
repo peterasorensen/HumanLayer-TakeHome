@@ -1,8 +1,7 @@
-import { anthropic } from '@ai-sdk/anthropic';
 import { generateText, CoreMessage } from 'ai';
 import { ReducedContext, SubagentResult, FileChange, ToolCallRecord } from '../agents/types.js';
+import { getContextReducerModel } from '../providers/index.js';
 
-const CONTEXT_REDUCER_MODEL = process.env.CONTEXT_REDUCER_MODEL || 'claude-3-5-haiku-20241022';
 const MAX_CONTEXT_TOKENS = parseInt(process.env.MAX_CONTEXT_TOKENS || '500', 10);
 
 interface ContextReductionInput {
@@ -188,7 +187,7 @@ ${fileChanges.map((fc) => `- ${fc.action}: ${fc.path}`).join('\n')}
 Provide a ruthlessly concise summary of what happened and what was accomplished.`;
 
   const response = await generateText({
-    model: anthropic(CONTEXT_REDUCER_MODEL),
+    model: getContextReducerModel(),
     system: systemPrompt,
     prompt: userPrompt,
     maxTokens: MAX_CONTEXT_TOKENS,

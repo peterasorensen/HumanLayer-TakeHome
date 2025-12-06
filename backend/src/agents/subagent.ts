@@ -1,4 +1,3 @@
-import { anthropic } from '@ai-sdk/anthropic';
 import { generateText, CoreMessage } from 'ai';
 import { v4 as uuidv4 } from 'uuid';
 import {
@@ -10,8 +9,8 @@ import {
 import { getToolsForSubagent, subagentDescriptions } from '../tools/index.js';
 import { streamingManager } from '../streaming/manager.js';
 import { reduceContext } from '../context/reducer.js';
+import { getSubagentModel } from '../providers/index.js';
 
-const SUBAGENT_MODEL = process.env.SUBAGENT_MODEL || 'claude-sonnet-4-5-20250929';
 const MAX_STEPS = 15;
 
 /**
@@ -27,7 +26,7 @@ export class Subagent {
     this.config = {
       id: uuidv4(),
       type,
-      model: SUBAGENT_MODEL,
+      model: 'dynamic', // Model is determined at runtime by getSubagentModel()
       systemPrompt: this.getSystemPrompt(type),
       tools,
       maxSteps: MAX_STEPS,
@@ -136,7 +135,7 @@ When researching:
 
         // Generate response with tools
         const response = await generateText({
-          model: anthropic(this.config.model),
+          model: getSubagentModel(),
           system: this.config.systemPrompt,
           messages,
           tools: this.config.tools,
