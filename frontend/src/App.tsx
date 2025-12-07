@@ -134,6 +134,7 @@ function App() {
             onSend={handleSendMessage}
             onSpawnSubagent={handleSpawnSubagent}
             disabled={state.isProcessing || !sessionId}
+            isProcessing={state.isProcessing}
             placeholder={sessionId ? "Ask me anything about coding..." : "Initializing session..."}
           />
         </div>

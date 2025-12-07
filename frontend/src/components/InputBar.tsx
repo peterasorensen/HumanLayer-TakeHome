@@ -7,6 +7,7 @@ interface InputBarProps {
   onSend: (message: string) => void;
   onSpawnSubagent?: () => void;
   disabled?: boolean;
+  isProcessing?: boolean;
   placeholder?: string;
 }
 
@@ -14,6 +15,7 @@ export function InputBar({
   onSend,
   onSpawnSubagent,
   disabled = false,
+  isProcessing = false,
   placeholder = 'Type your message...',
 }: InputBarProps) {
   const [input, setInput] = useState('');
@@ -65,7 +67,7 @@ export function InputBar({
               )}
             />
             <div className="absolute bottom-2 right-2 text-xs text-gray-500">
-              {disabled ? 'Processing...' : 'Cmd+Enter to send'}
+              {isProcessing ? 'Processing...' : 'Cmd+Enter to send'}
             </div>
           </div>
 
